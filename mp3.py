@@ -20,16 +20,20 @@ def window():
 window()
 
 def size_window():
-
     import pygame
-
     pygame.init()
-
     screen = pygame.display.set_mode()
-
     x, y = screen.get_size()
-
     pygame.display.quit()
-
     print(x, y)
 size_window()
+
+def color():
+    import pygame
+    pygame.init()
+    while True:
+        surface = pygame.display.set_mode((400, 300))
+        color = (111, 222, 121)
+        surface.fill(color)
+        pygame.display.flip()
+color()
