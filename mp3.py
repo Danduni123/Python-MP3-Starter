@@ -1,39 +1,30 @@
 import pygame
-pygame.init()
 
-import pygame
 
-(numpass,numfail) = pygame.init()
+numpass, numfail = pygame.init()
+print("Number of modules initialized successfully:", numpass)
 
-print('Number of modules initialized successfully:',
-      numpass)
 
 def window():
     screen = pygame.display.set_mode((600, 400))
-    running  = True
+    pygame.display.set_caption("Music")
 
-    while running:  
-  
-        for event in pygame.event.get():  
-            if event.type == pygame.QUIT:  
+    icon = pygame.image.load("images (1).jpg").convert_alpha()
+    pygame.display.set_icon(icon)
+
+    image = pygame.image.load("images (1).jpg").convert()
+    image = pygame.transform.scale(image, (600, 400))
+
+    running = True
+    while running:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
                 running = False
-window()
 
-def size_window():
-    import pygame
-    pygame.init()
-    screen = pygame.display.set_mode()
-    x, y = screen.get_size()
-    pygame.display.quit()
-    print(x, y)
-size_window()
-
-def color():
-    import pygame
-    pygame.init()
-    while True:
-        surface = pygame.display.set_mode((400, 300))
-        color = (111, 222, 121)
-        surface.fill(color)
+        screen.blit(image, (0, 0))
         pygame.display.flip()
-color()
+
+    pygame.quit()
+
+
+window()
