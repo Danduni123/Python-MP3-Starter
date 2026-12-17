@@ -8,14 +8,13 @@ def window():
     im = Image.open("test.jpg")
     root = tk.Tk()
     root.title("Button Example")
-    root.geometry("300x150")
+    root.geometry("600x400")
 
     button = tk.Button(root, text="Previous")
-    button.pack(pady=20)
-    button = tk.Button(root, text="next")
-    button.pack(pady=20) 
-    root.mainloop()
-    im.show()
+    button.pack(side=tk.LEFT, padx=10, pady=20)
+
+    button = tk.Button(root, text="Next")
+    button.pack(side=tk.LEFT, padx=10, pady=20)
 
 
 def songs():
