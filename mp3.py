@@ -51,6 +51,7 @@ def main():
 
     cover_label = tk.Label(window)
     cover_label.pack(pady=10)
+    is_paused = False
 
     def show_current_song():
         title_label.config(text=songs[current_song].stem)
@@ -67,32 +68,61 @@ def main():
             cover_label.config(image="")
 
     def previous_song():
+        nonlocal is_paused
         global current_song
         current_song = (current_song - 1) % len(songs)
         play_current_song()
+        is_paused = False
+        pause_button.config(text="Pause")
         show_current_song()
 
     def next_song():
+        nonlocal is_paused
         global current_song
         current_song = (current_song + 1) % len(songs)
         play_current_song()
+        is_paused = False
+        pause_button.config(text="Pause")
         show_current_song()
 
+    def toggle_pause():
+        nonlocal is_paused
+        if is_paused:
+            pygame.mixer.music.unpause()
+            pause_button.config(text="Pause")
+            is_paused = False
+        else:
+            pygame.mixer.music.pause()
+            pause_button.config(text="Resume")
+            is_paused = True
+
+    controls = tk.Frame(window)
+    controls.pack(side=tk.BOTTOM, pady=20)
+
     tk.Button(
-        window,
+        controls,
         text="Previous",
         command=previous_song,
         width=12,
         font=("Arial", 12),
-    ).pack(side=tk.LEFT, padx=45, pady=20)
+    ).pack(side=tk.LEFT, padx=10)
+
+    pause_button = tk.Button(
+        controls,
+        text="Pause",
+        command=toggle_pause,
+        width=12,
+        font=("Arial", 12),
+    )
+    pause_button.pack(side=tk.LEFT, padx=10)
 
     tk.Button(
-        window,
+        controls,
         text="Next",
         command=next_song,
         width=12,
         font=("Arial", 12),
-    ).pack(side=tk.RIGHT, padx=45, pady=20)
+    ).pack(side=tk.LEFT, padx=10)
 
     show_current_song()
 
